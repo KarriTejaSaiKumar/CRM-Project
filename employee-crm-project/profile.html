@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Employee CRM</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container justify-content-center">
+      <span class="navbar-brand">&#9632; Employee CRM</span>
+    </div>
+  </nav>
+
+  <div class="text-center bg-light">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="assessment.html">Assessment</a>
+    <a href="profile.html" class="active">Profile</a>
+  </div>
+
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb justify-content-center mt-2 mb-0">
+      <li class="breadcrumb-item"><a href="dashboard.html">Home</a></li>
+      <li class="breadcrumb-item"><a href="employees.html">Employees</a></li>
+      <li class="breadcrumb-item active">Profile</li>
+    </ol>
+  </nav>
+
+  <main class="container mt-4 flex-grow-1">
+
+    <h3 class="mb-4">Employee Profile</h3>
+
+    <div class="card p-4">
+
+      <!-- TOP: Avatar + Basic Info -->
+      <div class="row align-items-center mb-4">
+
+        <div class="col-md-2 text-center">
+          <img id="profileImage" src="https://via.placeholder.com/120"
+            class="profile-img mb-2">
+          <input type="file" id="imageUpload" hidden accept="image/*">
+          <p style="font-size:12px;color:#8892b0;margin:0;">Click to upload</p>
+        </div>
+
+        <div class="col-md-10">
+          <h4 id="empName" class="mb-1">—</h4>
+          <p style="color:#8892b0;font-size:14px;margin-bottom:12px;">
+            <span id="empRole">—</span> &bull; <span id="empDept">—</span>
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span id="empStatusBadge"
+              style="background:#eef1ff;color:#4f6ef7;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:600;">—</span>
+            <span style="background:#f5f7ff;color:#8892b0;padding:4px 14px;border-radius:20px;font-size:13px;">
+              Clients: <b id="empClients" style="color:#1a1f36;">—</b>
+            </span>
+          </div>
+
+          <!-- Email and Phone -->
+          <div class="row g-2">
+            <div class="col-auto">
+              <span style="font-size:13px;color:#555;">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="margin-right:5px;vertical-align:middle;">
+                  <rect x="1" y="3" width="14" height="10" rx="2" stroke="#4f6ef7" stroke-width="1.3"/>
+                  <path d="M1 5l7 5 7-5" stroke="#4f6ef7" stroke-width="1.3"/>
+                </svg>
+                <span id="empEmail" style="color:#4f6ef7;font-weight:500;">—</span>
+              </span>
+            </div>
+            <div class="col-auto" style="margin-left:16px;">
+              <span style="font-size:13px;color:#555;">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="margin-right:5px;vertical-align:middle;">
+                  <path d="M3 2h3l1.5 3.5-1.5 1a9 9 0 004 4l1-1.5L14.5 10V13A1 1 0 0114 14C7 14 2 9 2 2a1 1 0 011-1z" stroke="#22c97a" stroke-width="1.3" fill="none"/>
+                </svg>
+                <span id="empPhone" style="color:#22c97a;font-weight:500;">—</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <div class="row g-4">
+
+        <!-- Assigned Clients -->
+        <div class="col-md-6">
+          <h5 class="mb-3">Assigned Clients</h5>
+          <ol id="clientList" style="padding-left:18px;color:#555;font-size:14px;"></ol>
+        </div>
+
+        <!-- Assessment Performance -->
+        <div class="col-md-6">
+          <h5 class="mb-3">Assessment Performance</h5>
+
+          <!-- Score + progress bar -->
+          <div style="background:#f5f7ff;border-radius:10px;padding:14px;margin-bottom:12px;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span style="font-size:13px;color:#8892b0;font-weight:600;">Score</span>
+              <span id="scoreText" style="font-size:18px;font-weight:700;color:#4f6ef7;">Not taken</span>
+            </div>
+            <div class="progress" style="height:10px;border-radius:6px;">
+              <div id="scoreBar" class="progress-bar"
+                style="width:0%;background:#4f6ef7;border-radius:6px;transition:width 0.6s;"></div>
+            </div>
+          </div>
+
+          <!-- Grade + Status + Feedback cards -->
+          <div class="row g-2">
+            <div class="col-4">
+              <div style="background:#fff;border:1px solid #eef0f5;border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:10px;color:#8892b0;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Grade</div>
+                <div id="empGrade" style="font-size:22px;font-weight:700;color:#4f6ef7;">—</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div style="background:#fff;border:1px solid #eef0f5;border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:10px;color:#8892b0;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Status</div>
+                <div id="empPassFail" style="font-size:13px;font-weight:700;color:#8892b0;">—</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div style="background:#fff;border:1px solid #eef0f5;border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:10px;color:#8892b0;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Feedback</div>
+                <div id="empFeedback" style="font-size:11px;font-weight:600;color:#555;">—</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- Recent Activity -->
+      <h5 class="mb-3">Recent Activity</h5>
+      <ul style="padding-left:18px;">
+        <li style="font-size:14px;color:#555;padding:3px 0;">Added new client - Dreamssoftsolutions</li>
+        <li style="font-size:14px;color:#555;padding:3px 0;">Completed skill assessment</li>
+        <li style="font-size:14px;color:#555;padding:3px 0;">Profile updated</li>
+      </ul>
+
+      <hr>
+
+      <div class="d-flex gap-2 mt-2">
+        <a href="employees.html" class="btn btn-secondary">&larr; Back</a>
+        <a href="assessment.html" id="takeAssessmentBtn" class="btn btn-primary">Take Assessment</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bg-dark text-white text-center p-3 mt-4">
+    <p class="mb-0">&copy; 2026 Employee CRM System</p>
+  </footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.min.js"></script>
+  <script src="js/storage.js"></script>
+
+  <script>
+    // Profile image upload
+    document.getElementById("profileImage").addEventListener("click", () => {
+      document.getElementById("imageUpload").click();
+    });
+    document.getElementById("imageUpload").addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = e => document.getElementById("profileImage").src = e.target.result;
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Take Assessment passes this employee
+    document.getElementById("takeAssessmentBtn").addEventListener("click", function () {
+      let idx = parseInt(localStorage.getItem("selectedEmployee")) || 0;
+      localStorage.setItem("selectedEmployee", idx);
+    });
+  </script>
+
+</body>
+</html>

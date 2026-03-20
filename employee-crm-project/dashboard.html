@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Employee CRM</title>
+
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <!--Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container justify-content-center">
+      <a class="navbar-brand">&#9632; Employee CRM</a>
+    </div>
+  </nav>
+
+  <!-- MENU -->
+  <div class="text-center bg-light">
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="assessment.html">Assessment</a>
+    <a href="profile.html">Profile</a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb justify-content-center mt-2 mb-0">
+      <li class="breadcrumb-item"><a href="dashboard.html">Home</a></li>
+      <li class="breadcrumb-item active">Dashboard</li>
+    </ol>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="container mt-4 flex-grow-1">
+
+    <h3 class="mb-4">Dashboard Overview</h3>
+
+    <!-- STAT CARDS -->
+    <div class="row g-3 mb-4">
+
+      <!-- Total Employees -->
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div style="width:32px;height:32px;border-radius:8px;background:#eef1ff;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="bi bi-people-fill" style="color:#4f6ef7;"></i>
+          </div>
+          <h6 class="text-muted">Total Employees</h6>
+          <h2 id="totalEmployees" style="color:#4f6ef7">0</h2>
+        </div>
+      </div>
+
+      <!-- Active Employees -->
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div style="width:32px;height:32px;border-radius:8px;background:#e8faf3;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="bi bi-check-circle-fill" style="color:#22c97a;"></i>
+          </div>
+          <h6 class="text-muted">Active Employees</h6>
+          <h2 id="activeEmployees" style="color:#22c97a">0</h2>
+        </div>
+      </div>
+
+      <!-- Total Clients -->
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div style="width:32px;height:32px;border-radius:8px;background:#fff7e8;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="bi bi-briefcase-fill" style="color:#f5a623;"></i>
+          </div>
+          <h6 class="text-muted">Total Clients</h6>
+          <h2 id="totalClients" style="color:#f5a623">0</h2>
+        </div>
+      </div>
+
+      <!-- Avg Performance -->
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div style="width:32px;height:32px;border-radius:8px;background:#fdf0f0;display:flex;align-items:center;justify-content:center;margin-bottom:10px;">
+            <i class="bi bi-graph-up-arrow" style="color:#e05c5c;"></i>
+          </div>
+          <h6 class="text-muted">Avg Performance</h6>
+          <div class="progress mt-2" style="height:20px;">
+            <div id="progressBar" class="progress-bar" style="width:0%;font-size:11px;line-height:20px;">0%</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="row g-3">
+
+      <!-- Activities -->
+      <div class="col-md-8">
+        <div class="card p-3 h-100">
+          <h5 class="mb-3">Recent Activities</h5>
+          <ul id="activityList"></ul>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="col-md-4">
+        <div class="card p-3 h-100">
+          <h5 class="mb-3">Quick Stats</h5>
+          <div style="font-size:13px;color:#555;">
+            <div class="d-flex justify-content-between py-2">
+              <span>Inactive employees</span>
+              <span id="inactiveCount" style="font-weight:700;color:#e05c5c;">0</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span>Avg clients per employee</span>
+              <span id="avgClients" style="font-weight:700;color:#4f6ef7;">0</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span>Assessments taken</span>
+              <span id="assessCount" style="font-weight:700;color:#22c97a;">0</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span>Team avg score</span>
+              <span id="avgScore" style="font-weight:700;color:#f5a623;">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center p-3 mt-4">
+    <p>&copy; 2026 Employee CRM System</p>
+  </footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.min.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

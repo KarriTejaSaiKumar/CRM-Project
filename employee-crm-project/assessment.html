@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment - Employee CRM</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container justify-content-center">
+      <span class="navbar-brand">&#9632; Employee CRM</span>
+    </div>
+  </nav>
+
+  <div class="text-center bg-light">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="assessment.html" class="active">Assessment</a>
+    <a href="profile.html">Profile</a>
+  </div>
+
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb justify-content-center mt-2 mb-0">
+      <li class="breadcrumb-item"><a href="dashboard.html">Home</a></li>
+      <li class="breadcrumb-item active">Assessment</li>
+    </ol>
+  </nav>
+
+  <main class="container mt-4 flex-grow-1">
+
+    <h3 class="mb-4">Skill Assessment</h3>
+
+    <div id="quizContainer"></div>
+
+    <button id="submitQuiz" class="btn btn-primary mt-3">
+      Submit Assessment
+    </button>
+
+    <div id="result" class="mt-4 mb-3"></div>
+
+  </main>
+
+  <footer class="bg-dark text-white text-center p-3 mt-auto">
+    <p class="mb-0">&copy; 2026 Employee CRM System</p>
+  </footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.min.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/assessment.js"></script>
+
+</body>
+</html>
